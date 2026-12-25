@@ -1,6 +1,6 @@
 # mihomo-rules
 
-3X-UI 用的 Mihomo 分流规则。
+适用于 3X-UI 的 Mihomo 分流规则配置。
 
 ## 使用
 
