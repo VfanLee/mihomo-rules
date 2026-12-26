@@ -174,6 +174,13 @@ rule-providers:
     url: https://gh-proxy.com/https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/cn.mrs
     path: "./ruleset/cn-ip.mrs"
     interval: 86400
+  netflix-ip:
+    type: http
+    format: mrs
+    behavior: ipcidr
+    url: https://gh-proxy.com/https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/netflix.mrs
+    path: "./ruleset/netflix-ip.mrs"
+    interval: 86400
 proxy-groups:
 - type: select
   name: "🚀 节点选择"
@@ -298,4 +305,5 @@ rules:
 - "RULE-SET,telegram-ip,✈️ Telegram,no-resolve"
 - "RULE-SET,private-ip,🏠 私有网络,no-resolve"
 - "RULE-SET,cn-ip,🇨🇳 国内服务,no-resolve"
+- "RULE-SET,netflix-ip,🎬 流媒体,no-resolve"
 - "MATCH,🐟 漏网之鱼"
