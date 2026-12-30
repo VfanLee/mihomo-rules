@@ -5,7 +5,7 @@
  *
  * 同步规则：
  * - 已使用的 geosite 在上游存在同名 geoip 时，自动补充 `<name>-ip` 规则集，
- *   沿用同名 geosite 的策略组并插入到 `MATCH` 之前（无需补充的加入 `EXCLUDED_GEOIP`）
+ *   沿用同名 geosite 的策略组并插入到 `cn-ip`（或 `MATCH`）之前（无需补充的加入 `EXCLUDED_GEOIP`）
  * - 已使用的规则集在上游不存在时，Action 失败并在 Summary 中列出，需手动处理
  * - 不修改现有策略组和规则顺序
  *
@@ -94,8 +94,9 @@ for (const pair of (providers as YAMLMap).items) {
 
 const added: string[] = []
 const skipped: string[] = []
+const cnIpIndex = ruleItems.findIndex((r) => r.startsWith('RULE-SET,cn-ip,'))
 const matchIndex = ruleItems.findIndex((r) => r.startsWith('MATCH,'))
-let insertAt = matchIndex === -1 ? ruleItems.length : matchIndex
+let insertAt = cnIpIndex !== -1 ? cnIpIndex : matchIndex !== -1 ? matchIndex : ruleItems.length
 
 for (const { key, name } of geositeProviders) {
   if (!geoip.has(name) || usedGeoip.has(name) || EXCLUDED_GEOIP.includes(name)) continue

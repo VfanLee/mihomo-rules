@@ -83,13 +83,6 @@ rule-providers:
     url: https://gh-proxy.com/https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/telegram.mrs
     path: "./ruleset/telegram.mrs"
     interval: 86400
-  geolocation-cn:
-    type: http
-    format: mrs
-    behavior: domain
-    url: https://gh-proxy.com/https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/geolocation-cn.mrs
-    path: "./ruleset/geolocation-cn.mrs"
-    interval: 86400
   cn:
     type: http
     format: mrs
@@ -280,9 +273,9 @@ proxy-groups:
   - REJECT
   include-all-proxies: true
 rules:
+- "RULE-SET,private-ip,🏠 私有网络,no-resolve"
 - "RULE-SET,category-ads-all,🛑 广告拦截"
 - "RULE-SET,category-ai-!cn,🤖 AI 服务"
-- "RULE-SET,bilibili,📺 哔哩哔哩"
 - "RULE-SET,youtube,🎬 流媒体"
 - "RULE-SET,netflix,🎬 流媒体"
 - "RULE-SET,hulu,🎬 流媒体"
@@ -290,20 +283,19 @@ rules:
 - "RULE-SET,hbo,🎬 流媒体"
 - "RULE-SET,primevideo,🎬 流媒体"
 - "RULE-SET,bahamut,🎬 流媒体"
-- "RULE-SET,google,🔍 Google"
-- "RULE-SET,telegram,✈️ Telegram"
-- "RULE-SET,geolocation-cn,🇨🇳 国内服务"
-- "RULE-SET,cn,🇨🇳 国内服务"
-- "RULE-SET,microsoft,🪟 Microsoft"
-- "RULE-SET,apple,🍎 Apple"
+- "RULE-SET,bilibili,📺 哔哩哔哩"
 - "RULE-SET,paypal,💳 金融服务"
 - "RULE-SET,visa,💳 金融服务"
 - "RULE-SET,mastercard,💳 金融服务"
 - "RULE-SET,stripe,💳 金融服务"
 - "RULE-SET,wise,💳 金融服务"
+- "RULE-SET,google,🔍 Google"
+- "RULE-SET,telegram,✈️ Telegram"
+- "RULE-SET,microsoft,🪟 Microsoft"
+- "RULE-SET,apple,🍎 Apple"
+- "RULE-SET,cn,🇨🇳 国内服务"
 - "RULE-SET,google-ip,🔍 Google,no-resolve"
 - "RULE-SET,telegram-ip,✈️ Telegram,no-resolve"
-- "RULE-SET,private-ip,🏠 私有网络,no-resolve"
-- "RULE-SET,cn-ip,🇨🇳 国内服务,no-resolve"
 - "RULE-SET,netflix-ip,🎬 流媒体,no-resolve"
+- "RULE-SET,cn-ip,🇨🇳 国内服务"
 - "MATCH,🐟 漏网之鱼"
