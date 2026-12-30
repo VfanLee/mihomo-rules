@@ -1,4 +1,11 @@
 rule-providers:
+  private:
+    type: http
+    format: mrs
+    behavior: domain
+    url: https://gh-proxy.com/https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/private.mrs
+    path: "./ruleset/private.mrs"
+    interval: 86400
   category-ads-all:
     type: http
     format: mrs
@@ -273,6 +280,7 @@ proxy-groups:
   - REJECT
   include-all-proxies: true
 rules:
+- "RULE-SET,private,🏠 私有网络"
 - "RULE-SET,private-ip,🏠 私有网络,no-resolve"
 - "RULE-SET,category-ads-all,🛑 广告拦截"
 - "RULE-SET,category-ai-!cn,🤖 AI 服务"
